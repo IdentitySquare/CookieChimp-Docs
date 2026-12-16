@@ -479,27 +479,13 @@ CookieChimp.acceptCategory("all", ["analytics", "marketing"]);
 
 #### Accepting a hidden category from your code
 
-A banner can [hide a category](/features/banner-designer#how-do-i-hide-a-category-on-one-banner). Visitors shown that banner can't see it, so the banner's buttons and the preferences modal never change it. Your own code still can: `acceptCategory` and `acceptService` work on hidden categories like any other. CookieChimp records the choice as the visitor's consent. It also runs or blocks the category's scripts and updates Google Consent Mode, and the choice is kept on later page views.
-
-`acceptCategory` replaces the whole list of accepted categories. To change one hidden category without touching the visitor's other choices, start from their current preferences:
-
-```js
-const { acceptedCategories } = CookieChimp.getUserPreferences();
-
-// enable the hidden "marketing" category
-CookieChimp.acceptCategory([...acceptedCategories, "marketing"]);
-
-// disable it again
-CookieChimp.acceptCategory(acceptedCategories.filter((category) => category !== "marketing"));
-```
-
-`acceptCategory("all")` and `acceptCategory([])` called from your code include hidden categories. To accept everything the visitor can see but nothing hidden, pass the banner's shown categories:
+`acceptCategory` and `acceptService` also work on categories the visitor's banner [hides](/features/hide-categories-per-banner), even though visitors can't change those categories themselves. When called from your code, `acceptCategory("all")` and `acceptCategory([])` include hidden categories. To accept only the categories the banner shows, pass `CookieChimp.shownCategories`:
 
 ```js
 CookieChimp.acceptCategory(CookieChimp.shownCategories);
 ```
 
-Use [`CookieChimp.hiddenCategories`](#cookiechimp-hiddencategories) to check which categories the current banner hides.
+See [Enabling a hidden category from your code](/features/hide-categories-per-banner#enabling-a-hidden-category-from-your-code) for more examples. That section also explains why a hidden category your code enables is only kept on later page views when you call `window.CookieChimp`.
 
 ### `acceptService`
 
