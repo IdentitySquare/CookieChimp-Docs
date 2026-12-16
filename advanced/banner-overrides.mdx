@@ -133,7 +133,7 @@ Configure a **separate banner** in the dashboard (via geolocation rules) when:
 
 - You want different banner text, design, or configuration for a region — each banner has its own copy, styling, and consent mode (opt-in or opt-out), with translations built in.
 - The applied consent mode needs to differ between regions — CookieChimp surfaces the applied mode via `getConfig().mode`.
-- A region shouldn't be offered one of your categories — use **Categories shown in this banner** to hide it on that region's banner rather than hiding it with CSS, so it's never granted and its scripts stay blocked.
+- A region shouldn't be offered one of your categories — use **Categories shown in this banner** to hide it on that region's banner rather than hiding it with CSS, so visitors there can't enable it and its scripts stay blocked unless your own code enables it.
 
 Use a **programmatic override** (as shown above) when:
 

@@ -477,6 +477,30 @@ CookieChimp.acceptCategory("all", ["analytics"]);
 CookieChimp.acceptCategory("all", ["analytics", "marketing"]);
 ```
 
+#### Accepting a hidden category from your code
+
+A banner can [hide a category](/features/banner-designer#how-do-i-hide-a-category-on-one-banner). Visitors shown that banner can't see it, so the banner's buttons and the preferences modal never change it. Your own code still can: `acceptCategory` and `acceptService` work on hidden categories like any other. CookieChimp records the choice as the visitor's consent. It also runs or blocks the category's scripts and updates Google Consent Mode, and the choice is kept on later page views.
+
+`acceptCategory` replaces the whole list of accepted categories. To change one hidden category without touching the visitor's other choices, start from their current preferences:
+
+```js
+const { acceptedCategories } = CookieChimp.getUserPreferences();
+
+// enable the hidden "marketing" category
+CookieChimp.acceptCategory([...acceptedCategories, "marketing"]);
+
+// disable it again
+CookieChimp.acceptCategory(acceptedCategories.filter((category) => category !== "marketing"));
+```
+
+`acceptCategory("all")` and `acceptCategory([])` called from your code include hidden categories. To accept everything the visitor can see but nothing hidden, pass the banner's shown categories:
+
+```js
+CookieChimp.acceptCategory(CookieChimp.shownCategories);
+```
+
+Use [`CookieChimp.hiddenCategories`](#cookiechimp-hiddencategories) to check which categories the current banner hides.
+
 ### `acceptService`
 
 Accepts or rejects services.

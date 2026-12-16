@@ -62,15 +62,35 @@ Some regulations require all storage items and services to be shown.
 
 ## How do I hide a category on one banner?
 
-Categories, services, and cookies are shared by every banner in your account. To leave a category out of one banner — for example, hiding Advertising on the banner for a region where you don't run ads — open that banner's preferences settings and switch the category off under **Categories shown in this banner**. Your other banners keep showing it.
+Categories, services, and cookies are shared by every banner in your account. You can leave a category out of one banner, for example hiding Advertising on the banner for a region where you don't run ads. Open that banner's preferences settings and find the **Categories shown in this banner** card. It starts collapsed and lists any hidden categories, so click it to expand it, then switch the category off. Your other banners keep showing it.
 
-On that banner, a hidden category is never granted:
+For visitors shown that banner, a hidden category stays disabled unless your own code enables it:
 
-- It doesn't appear in the preferences modal, and **Accept all** and **Save preferences** leave it off.
-- Its scripts and services stay blocked, and Google Consent Mode reports its signals as denied.
+- It doesn't appear in the banner or the preferences modal, so visitors can't enable or disable it. **Accept all**, **Reject all**, and **Save preferences** leave it as it is.
+- Every vendor and service in it stays disabled: its scripts stay blocked, and Google Consent Mode reports its signals as denied.
 - If a visitor accepted it earlier on another of your banners, it's switched off when they reach this one. They aren't asked to consent again.
 
 Required categories are always shown and can't be hidden.
+
+### Enabling a hidden category from your code
+
+Your site can still enable or disable a hidden category with the JavaScript API, for example after the visitor agrees to marketing in your own sign-up form. CookieChimp records it as the visitor's consent. It also runs or blocks the category's scripts, and the choice is kept on later page views.
+
+```js
+// call this when the visitor opts in to marketing in your own form
+function enableMarketing() {
+  const { acceptedCategories } = CookieChimp.getUserPreferences();
+  CookieChimp.acceptCategory([...acceptedCategories, "marketing"]);
+}
+
+// and this when they opt out again
+function disableMarketing() {
+  const { acceptedCategories } = CookieChimp.getUserPreferences();
+  CookieChimp.acceptCategory(acceptedCategories.filter((category) => category !== "marketing"));
+}
+```
+
+`CookieChimp.shownCategories` and `CookieChimp.hiddenCategories` list the current banner's shown and hidden categories. See [Accepting a hidden category from your code](/advanced/callbacks-events#accepting-a-hidden-category-from-your-code) for more examples.
 
 ## How do I theme the banner?
 

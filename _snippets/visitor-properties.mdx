@@ -30,6 +30,22 @@ CookieChimp.visitorNeedsConsent; // true
 CookieChimp.isBotVisitor; // false
 ```
 
+### `CookieChimp.shownCategories`
+
+The IDs of the categories the visitor's banner shows, including required categories. Each banner can [hide optional categories](/features/banner-designer#how-do-i-hide-a-category-on-one-banner), so this can differ from banner to banner.
+
+```js
+CookieChimp.shownCategories; // ['essential', 'analytics']
+```
+
+### `CookieChimp.hiddenCategories`
+
+The IDs of the categories the visitor's banner hides. Visitors can't change these categories themselves, but your own code can [accept or reject them](/advanced/callbacks-events#accepting-a-hidden-category-from-your-code). It's an empty array when the banner shows every category.
+
+```js
+CookieChimp.hiddenCategories; // ['marketing']
+```
+
 ### `CookieChimp.getConfig()['mode']`
 
 Returns the consent mode that was applied to the visitor based on your geolocation rules:
