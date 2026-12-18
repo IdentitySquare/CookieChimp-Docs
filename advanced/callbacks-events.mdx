@@ -477,16 +477,6 @@ CookieChimp.acceptCategory("all", ["analytics"]);
 CookieChimp.acceptCategory("all", ["analytics", "marketing"]);
 ```
 
-#### Accepting a hidden category from your code
-
-`acceptCategory` and `acceptService` also work on categories the visitor's banner [hides](/features/hide-categories-per-banner), even though visitors can't change those categories themselves. When called from your code, `acceptCategory("all")` and `acceptCategory([])` include hidden categories. To accept only the categories the banner shows, pass `CookieChimp.shownCategories`:
-
-```js
-CookieChimp.acceptCategory(CookieChimp.shownCategories);
-```
-
-See [Enabling a hidden category from your code](/features/hide-categories-per-banner#enabling-a-hidden-category-from-your-code) for more examples. That section also explains why a hidden category your code enables is only kept on later page views when you call `window.CookieChimp`.
-
 ### `acceptService`
 
 Accepts or rejects services.

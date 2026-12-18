@@ -33,71 +33,11 @@ To show a category again, switch it back on and save. Every change is recorded i
 For visitors shown a banner that hides a category:
 
 - The category doesn't appear in the banner or the preferences modal, so they can't enable or disable it.
-- **Accept all**, **Reject all**, and **Save preferences** leave the category as it is.
-- Every vendor and service in the category stays off. Its scripts stay blocked, and Google Consent Mode reports its signals as denied.
-- If a visitor accepted the category earlier on another of your banners, it's switched off when they reach this one. They aren't asked to consent again.
+- **Accept all** and **Save preferences** never turn it on.
+- Every vendor and service in it stays off. Its scripts stay blocked, and Google Consent Mode reports its signals as denied.
 
 Visitors shown your other banners see the category as usual.
 
-## Enabling a hidden category from your code
-
-Visitors can't change a hidden category, but your site's own code can. For example, you might enable it after the visitor opts in through your own sign-up form. CookieChimp then treats the choice like any other consent:
-
-- it's recorded in your consent log;
-- the category's scripts run, or stay blocked again when you disable it;
-- Google Consent Mode is updated;
-- the choice is kept on later page views.
-
-### Check which categories the banner hides
-
-Two properties describe the banner the visitor was shown:
-
-- **`CookieChimp.shownCategories`** lists the IDs of the categories the banner shows, including required ones.
-- **`CookieChimp.hiddenCategories`** lists the IDs of the categories it hides. It's an empty array when the banner shows every category.
-
-```js
-CookieChimp.shownCategories; // ['essential', 'analytics']
-CookieChimp.hiddenCategories; // ['marketing']
-```
-
-Read them once CookieChimp has loaded, for example in a [`CookieChimpReady` callback or a `cc:onConsented` listener](/advanced/callbacks-events#listening-for-events).
-
-### Enable or disable a hidden category
-
-[`CookieChimp.acceptCategory`](/advanced/callbacks-events#acceptcategory) replaces the whole list of accepted categories. To change one hidden category without touching the visitor's other choices, start from their current preferences:
-
-```js
-// call this when the visitor opts in to marketing in your own form
-function enableMarketing() {
-  const { acceptedCategories } = CookieChimp.getUserPreferences();
-  CookieChimp.acceptCategory([...acceptedCategories, "marketing"]);
-}
-
-// and this when they opt out again
-function disableMarketing() {
-  const { acceptedCategories } = CookieChimp.getUserPreferences();
-  CookieChimp.acceptCategory(acceptedCategories.filter((category) => category !== "marketing"));
-}
-```
-
-Only enable it when the banner actually hides it, and let the banner handle it everywhere else:
-
-```js
-if (CookieChimp.hiddenCategories.includes("marketing")) {
-  enableMarketing();
-}
-```
-
-[`CookieChimp.acceptService`](/advanced/callbacks-events#acceptservice) works on hidden categories in the same way.
-
-### Accept everything except hidden categories
-
-When called from your code, `CookieChimp.acceptCategory("all")` and `CookieChimp.acceptCategory([])` include hidden categories. To accept everything the visitor can see but nothing hidden, pass the banner's shown categories:
-
-```js
-CookieChimp.acceptCategory(CookieChimp.shownCategories);
-```
-
-<Warning>
-  Call these methods on `window.CookieChimp`. CookieChimp only keeps a hidden category your code enabled on later page views when the choice goes through `window.CookieChimp`. If you call the underlying `window.CookieConsent` object directly, the category is enabled on the current page only. It's switched off again on the next page view.
-</Warning>
+<Note>
+  CookieChimp doesn't change consent a visitor has already given. If someone accepted the category before you hid it, or on another of your banners, they keep that consent until they change their choice or it expires.
+</Note>
