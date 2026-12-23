@@ -3112,6 +3112,8 @@ components:
           description: |
             Domains to auto-block, separated by commas or newlines. Parsed into
             the `auto_block_domains` list on save.
+            On update, an empty string clears the list and turns `auto_block`
+            off.
 
     SiteServiceWrite:
       description: |
