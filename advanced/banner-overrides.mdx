@@ -3,7 +3,7 @@ title: "Advanced Banner Overrides"
 description: "Programmatically override the banner for advanced customization — geo-targeted tweaks, conditional UI changes, and custom tag-firing logic."
 ---
 
-Most banner customization should happen in the CookieChimp dashboard. You can create **multiple banners** targeting different geolocation rules — country, US state, or other region — each with its own categories, translations, and consent mode (opt-in or opt-out). If you need a different legal text in California, a separate banner for visitors from Germany, or a translated version for visitors from Japan, that's all configured without writing code.
+Most banner customization should happen in the CookieChimp dashboard. You can create **multiple banners** targeting different geolocation rules — country, US state, or other region — each with its own text, translations, and consent mode (opt-in or opt-out). Categories are shared across your banners, and each banner can [hide the optional categories it shouldn't offer](/features/hide-categories-per-banner). If you need a different legal text in California, a separate banner for visitors from Germany, or a translated version for visitors from Japan, that's all configured without writing code.
 
 This page covers the cases that **go beyond** dashboard configuration: programmatic overrides where you reach into `window.CookieChimp` (or its CSS variables) from your own JavaScript or CSS to tweak the banner that's already been served. Common reasons to do this include:
 
@@ -133,6 +133,7 @@ Configure a **separate banner** in the dashboard (via geolocation rules) when:
 
 - You want different banner text, design, or configuration for a region — each banner has its own copy, styling, and consent mode (opt-in or opt-out), with translations built in.
 - The applied consent mode needs to differ between regions — CookieChimp surfaces the applied mode via `getConfig().mode`.
+- A region shouldn't be offered one of your categories — use **Categories shown in this banner** to [hide it](/features/hide-categories-per-banner) on that region's banner rather than hiding it with CSS, so visitors there can't enable it and its scripts stay blocked.
 
 Use a **programmatic override** (as shown above) when:
 

@@ -98,6 +98,7 @@
               "features/vendor-scanning",
               "features/vendor-management",
               "features/banner-designer",
+              "features/hide-categories-per-banner",
               "features/multilingual-banners",
               "features/wildcard-cookies"
             ]

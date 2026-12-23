@@ -1,0 +1,43 @@
+---
+title: "Hide categories per banner"
+description: "Leave a consent category out of one banner, so visitors shown that banner never see it and its vendors stay off for them."
+---
+
+Categories, services, and cookies are shared by every banner in your account. Each banner can still hide the optional categories it shouldn't offer. A hidden category doesn't appear in that banner, and every vendor and service in it stays off for the visitors who are shown it. Your other banners keep showing the category as usual.
+
+## Why hide a category on one banner?
+
+Privacy rules differ by country and by US state, and you might not use every category everywhere. Hiding a category on the banner for a region lets you:
+
+- **Follow stricter regional rules.** Washington's My Health My Data Act and Nevada's consumer health data law put tight limits on collecting and sharing consumer health data. A health website might decide that visitors from those states should never be offered Marketing at all. It can hide Marketing on a Washington/Nevada banner and keep offering it to everyone else.
+- **Leave out categories that don't apply.** If you don't run ads in a region, there's no reason to ask visitors there about Advertising.
+- **Keep one set of categories.** You don't need a second copy of your categories and vendors for each region. Every banner uses the same categories and only hides what it shouldn't offer.
+
+To show a banner only to certain countries or states, set its [geolocation rules](/advanced/banner-overrides).
+
+## How to hide a category
+
+1. In the CookieChimp dashboard, open **Banner Designer** and choose the banner.
+2. Open the **Preferences Modal** tab.
+3. Find the **Categories** card. It starts collapsed and lists the categories the banner hides, for example **Hidden: Marketing**, or **All categories shown**.
+4. Click **Categories shown in this banner** to expand the card.
+5. Switch off each category you want to hide.
+6. Click **Save**. The change goes live for that banner only.
+
+Required categories are always shown and can't be switched off. Categories can't be hidden on TCF banners, which always show every category.
+
+To show a category again, switch it back on and save. Every change is recorded in [Config Rewind](/features/config-rewind), which lists hidden categories by name.
+
+## What visitors experience
+
+For visitors shown a banner that hides a category:
+
+- The category doesn't appear in the banner or the preferences modal, so they can't enable or disable it.
+- **Accept all** and **Save preferences** never turn it on.
+- Every vendor and service in it stays off. Its scripts stay blocked, and Google Consent Mode reports its signals as denied.
+
+Visitors shown your other banners see the category as usual.
+
+<Note>
+  CookieChimp doesn't change consent a visitor has already given. If someone accepted the category before you hid it, or on another of your banners, they keep that consent until they change their choice or it expires.
+</Note>
