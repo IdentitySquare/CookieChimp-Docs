@@ -3112,6 +3112,9 @@ components:
           description: |
             Domains to auto-block, separated by commas or newlines. Parsed into
             the `auto_block_domains` list on save.
+            Add a path to block only part of a domain, such as
+            `cdn.example.com/pixel`. Everything else on that domain keeps
+            loading.
             On update, an empty string clears the list and turns `auto_block`
             off.
 
@@ -3230,7 +3233,7 @@ components:
           type: array
           items:
             type: string
-          description: Domains the widget blocks for this service before consent
+          description: Domains, or domains with a path, that the widget blocks for this service before consent
         default_language:
           type: [string, "null"]
         category:
