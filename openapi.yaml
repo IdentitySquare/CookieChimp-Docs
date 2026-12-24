@@ -1495,8 +1495,8 @@ paths:
         is, and anything else is ignored.
 
         - `SiteScanIntegration` also accepts `scan_frequency` (`weekly` or
-          `monthly`; weekly is not available on free accounts) and
-          `auto_add_vendors`.
+          `monthly`; weekly is not available on free accounts),
+          `auto_add_vendors` and `max_pages`.
         - `GoogleConsentModeIntegration` also accepts `url_passthrough` and
           `ads_data_redaction`.
 
@@ -3696,6 +3696,13 @@ components:
         auto_add_vendors:
           type: boolean
           description: "`SiteScanIntegration` only: add vendors a scan discovers."
+        max_pages:
+          type: [integer, "null"]
+          minimum: 1
+          description: |
+            `SiteScanIntegration` only. The most pages each automatic scan
+            checks, up to your plan's limit. `null` removes the limit, so scans
+            check up to your plan's limit.
         url_passthrough:
           type: boolean
           description: "`GoogleConsentModeIntegration` only."
@@ -3777,8 +3784,10 @@ components:
         max_pages:
           type: integer
           minimum: 1
-          maximum: 100
-          description: Maximum pages to crawl
+          description: |
+            The most pages this scan checks, across all domains. Cannot exceed
+            your plan's limit. Defaults to the Vendor Scanner integration's
+            `max_pages`, or to your plan's limit when that is not set.
         crawl_subdomains:
           type: boolean
           description: Whether the crawl follows links onto subdomains
