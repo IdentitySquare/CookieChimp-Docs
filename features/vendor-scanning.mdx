@@ -31,16 +31,21 @@ Accounts on paid plans have access to 5 scans per day.
 
 ## How many pages does a scan check?
 
-Each manual scan starts with a **Page Limit** of 100 pages, or your plan's limit if that is lower.
-You can change it, or clear it to scan every page we find, up to your plan's limit.
+It depends on your plan:
 
-To limit automatic scans, set **Page Limit** in the Vendor Scanner integration.
-Leave it blank to scan up to your plan's limit.
+| Plan | Pages per scan |
+| --- | --- |
+| Free | Up to 10 |
+| Small Business | Up to 250 |
+| Pro and Enterprise | 1,000+ |
 
-A scan also ends early when:
+Each manual scan starts with a **Page Limit** of 100 pages, or 10 on the free plan.
+Change it to scan fewer or more pages, or leave it blank to scan as much as your plan covers.
 
-- It has used its time limit, which is one hour on standard plans.
-- Your website or firewall starts blocking our scanner. Allow the crawler signature shown in the Vendor Scanner integration, then start a new scan.
+To choose how many pages automatic scans check, set **Page Limit** in the Vendor Scanner integration.
+
+If your website or firewall blocks our scanner, the scan stops early.
+Allow the crawler signature shown in the Vendor Scanner integration, then start a new scan.
 
 The report shows how many pages were not visited, and why.
 
